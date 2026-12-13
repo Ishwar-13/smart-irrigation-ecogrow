@@ -2,7 +2,7 @@ import sqlite3
 import os
 from datetime import datetime
 
-DB_FILE = "irrigation.db"
+DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "irrigation.db")
 
 def get_db_connection():
     conn = sqlite3.connect(DB_FILE)
@@ -65,7 +65,7 @@ def insert_sensor_data(temp, hum, soil):
 def get_latest_sensor_data():
     conn = get_db_connection()
     c = conn.cursor()
-    c.execute('SELECT * FROM sensor_data ORDER BY timestamp DESC LIMIT 1')
+    c.execute('SELECT * FROM sensor_data ORDER BY id DESC LIMIT 1')
     row = c.fetchone()
     conn.close()
     if row:
@@ -75,7 +75,7 @@ def get_latest_sensor_data():
 def get_historical_sensor_data(limit=20):
     conn = get_db_connection()
     c = conn.cursor()
-    c.execute('SELECT * FROM sensor_data ORDER BY timestamp DESC LIMIT ?', (limit,))
+    c.execute('SELECT * FROM sensor_data ORDER BY id DESC LIMIT ?', (limit,))
     rows = c.fetchall()
     conn.close()
     return [dict(r) for r in reversed(rows)]
