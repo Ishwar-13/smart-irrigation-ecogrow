@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+    </div>
+
+    <!-- Sidebar / Nav -->
+    <nav class="sidebar glass-panel">
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <h2>Eco<span class="highlight">Grow</span></h2>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="#"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="#control"><i class="fa-solid fa-sliders"></i> Control</a></li>
+            <li><a href="#schedule"><i class="fa-solid fa-calendar-alt"></i> Schedules</a></li>
+            <li><a href="#settings"><i class="fa-solid fa-cog"></i> Settings</a></li>
+        </ul>
+        <div class="theme-toggle" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon" id="theme-icon"></i> <span id="theme-text">Dark Mode</span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Here's your farm's overview.</p>
+            </div>
+            <div class="live-status">
+                <span class="dot pulse"></span>
+                <span>Live Data Active</span>
+            </div>
+        </header>
+
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card glass-panel temp-card">
+                <div class="kpi-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                <div class="kpi-info">
+                    <h3>Temperature</h3>
+                    <p class="kpi-value"><span id="val-temp">--</span>°C</p>
+                </div>
+            </div>
+            
+            <div class="kpi-card glass-panel hum-card">
+                <div class="kpi-icon"><i class="fa-solid fa-droplet"></i></div>
+                <div class="kpi-info">
+                    <h3>Humidity</h3>
+                    <p class="kpi-value"><span id="val-hum">--</span>%</p>
+                </div>
+            </div>
+
+            <div class="kpi-card glass-panel soil-card">
+                <div class="kpi-icon"><i class="fa-solid fa-water"></i></div>
+                <div class="kpi-info">
+                    <h3>Soil Moisture</h3>
+                    <p class="kpi-value"><span id="val-soil">--</span>%</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Control and Charts row -->
+        <section class="dashboard-row" id="control">
+            
+            <!-- Pump Control Panel -->
+            <div class="control-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-pump-soap"></i> Pump Control</h2>
+                    <span id="pump-badge" class="badge badge-off">OFF</span>
+                </div>
+                
+                <div class="mode-selector">
+                    <button id="btn-manual" class="mode-btn active" onclick="setMode('manual')">Manual</button>
+                    <button id="btn-auto" class="mode-btn" onclick="setMode('auto')">Auto</button>
+                </div>
+
+                <div class="pump-toggle-container">
+                    <p class="status-msg" id="mode-msg">Manual Mode is Active</p>
+                    <label class="switch">
+                        <input type="checkbox" id="pump-switch" onchange="togglePump()">
+                        <span class="slider round"></span>
+                    </label>
+                    <h3 id="pump-state-text">Pump is OFF</h3>
+                </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="chart-panel glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> Historical Trends</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="envChart"></canvas>
+                </div>
+            </div>
+            
+        </section>
+
+        <!-- Scheduling -->
+        <section class="schedule-section glass-panel" id="schedule">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-clock"></i> Irrigation Schedule</h2>
+                <button class="btn-primary" onclick="openScheduleModal()">+ New Schedule</button>
+            </div>
+            
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Start Time</th>
+                        <th>Duration (Min)</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="schedule-tbody">
+                    <!-- Loaded via JS -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close" onclick="closeScheduleModal()">&times;</span>
+            <h2>Add Schedule</h2>
+            <div class="form-group">
+                <label>Start Time:</label>
+                <input type="time" id="sch-time" class="glass-input">
+            </div>
+            <div class="form-group">
+                <label>Duration (Minutes):</label>
+                <input type="number" id="sch-duration" min="1" max="120" value="10" class="glass-input">
+            </div>
+            <button class="btn-primary" onclick="saveSchedule()">Save</button>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
